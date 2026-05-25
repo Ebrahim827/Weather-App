@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}?v=1">
+    <title>Eb Weather App</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}?v=1"> 
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='favicon.png') }}?v=1">
+    <link rel="shortcut icon" sizes="192x192" href="{{ url_for('static', filename='favicon.png') }}?v=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="weather-{{ weather.icon if weather else '01d' }}">
+
+    <div class="main-wrapper">
+        <div class="search-section">
+            <form method="POST">
+                <input type="text" name="city" placeholder="Search City..." required autocomplete="off">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        {% if weather %}
+        <div class="glass-container">
+            <div class="location-box">
+                <h2 class="highlighted-city">{{ weather.city }}</h2>
+                <img src="{{ weather.flag }}" class="inline-flag">
+            </div>
+            <p class="date-subtitle">{{ weather.time }} | {{ weather.clock }}</p>
+
+            <div class="main-temp-wrap">
+                <span class="main-temp">{{ weather.temp }}°</span>
+                <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@4x.png" class="hero-icon">
+            </div>
+
+            <div class="info-block">
+                <p class="section-label">{{ weather.desc }}</p>
+                <div class="hourly-scroll">
+                    {% for h in weather.hourly %}
+                    <div class="hour-card {{ h.special if h.special else '' }}">
+                        <span class="h-time">{{ h.time }}</span>
+                        <img src="https://openweathermap.org/img/wn/{{ h.icon_id }}.png">
+                        <strong>{{ h.temp }}{{ '°' if h.temp is number else '' }}</strong>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="info-block">
+                <p class="block-label">5-Day Forecast</p>
+                <div class="weekly-list">
+                    {% for day in weather.weekly %}
+                    <div class="day-row">
+                        <span class="d-name">{{ day.day_name[:3] }}</span>
+
+                        <span class="d-condition">{{ day.condition }}</span>
+
+                        <span class="rain-chance">💧 {{ day.rain }}%</span>
+                        <div class="row-icon-wrap">
+                            <img src="https://openweathermap.org/img/wn/{{ day.icon_id }}@2x.png">
+                        </div>
+                        <div class="d-temps">
+                            <span class="t-high">{{ day.max }}°</span>
+                            <span class="t-low">{{ day.min }}°</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

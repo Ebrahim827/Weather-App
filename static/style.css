@@ -1,0 +1,124 @@
+/* --- RESET & BASE --- */
+body {
+    font-family: 'Poppins', sans-serif; 
+    display: flex; 
+    justify-content: center;
+    padding: 30px 15px; 
+    color: white;
+    background-color: #0b0f19; /* Fallback color */
+    
+    /* Background Behavior */
+    background-size: cover !important; 
+    background-position: center center !important;
+    background-attachment: fixed !important; 
+    background-repeat: no-repeat !important; 
+    transition: background-image 1.2s ease-in-out;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* --- DIVERSE WEATHER WALLPAPERS --- */
+
+/* --- CLEAR SKY (01) --- */
+/* Day - YOUR ORIGINAL LINK */
+body[class*="weather-01d"] { 
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://img.pikbest.com/wp/202343/clear-sky-clouds-vibrant-summer-a-captivating-background-of-blue-skies-fluffy-and-sunlight_9982034.jpg!sw800') !important; 
+}
+/* Night - Darker Clear Sky */
+body[class*="weather-01n"] { 
+    background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://t3.ftcdn.net/jpg/08/17/48/76/360_F_817487676_DnywPtulO1o34qliY7w7GblWcrtI4ebQ.jpg') !important; 
+}
+
+/* --- CLOUDS (02, 03, 04) --- */
+/* Day - YOUR ORIGINAL LINK */
+body[class*="weather-02d"], body[class*="weather-03d"], body[class*="weather-04d"] { 
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://img.freepik.com/free-photo/fluffy-clouds-blue-sky_23-2148824918.jpg?semt=ais_hybrid&w=740&q=80') !important; 
+}
+/* Night - Dark Moody Clouds */
+body[class*="weather-02n"], body[class*="weather-03n"], body[class*="weather-04n"] { 
+    background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://t3.ftcdn.net/jpg/03/74/60/52/360_F_374605226_3zlXWUfx8NGav7j0JEXESiKaYqM7HagA.jpg') !important; 
+}
+
+/* --- RAIN (09, 10) --- */
+/* Day - YOUR ORIGINAL LINK */
+body[class*="weather-09d"], body[class*="weather-10d"] { 
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?q=80&w=2000') !important; 
+}
+/* Night - Dark City Rain */
+body[class*="weather-09n"], body[class*="weather-10n"] { 
+    background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?q=80&w=2000') !important; 
+}
+
+/* --- THUNDERSTORM (11) --- */
+/* YOUR ORIGINAL LINK - Added extra night tint */
+body[class*="weather-11"] { 
+    background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQj_x1CODYObSKA0UAS6h0JpUaEqED6wdOxRA&s') !important; 
+}
+
+/* --- SNOW (13) --- */
+/* Day - YOUR ORIGINAL LINK */
+body[class*="weather-13d"] { 
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://thumbs.dreamstime.com/b/all-white-under-snow-12591277.jpg') !important; 
+}
+/* Night - Snowy Night Forest */
+body[class*="weather-13n"] { 
+    background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://static8.depositphotos.com/1000386/875/i/450/depositphotos_8753617-stock-photo-moonlight-night-in-winter-wood.jpg') !important; 
+}
+
+/* --- FOG (50) --- */
+/* YOUR ORIGINAL LINK - Added dark tint */
+body[class*="weather-50"] { 
+    background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1487621167305-5d248087c724?q=80&w=2000') !important; 
+}
+
+/* --- THE REST OF YOUR CODE (STAYS THE SAME) --- */
+img[src*="09"], img[src*="10"] {
+    filter: sepia(100%) saturate(400%) hue-rotate(185deg) brightness(1.2);
+}
+img[src*="13"] {
+    filter: brightness(0) invert(1) drop-shadow(0 0 5px white);
+}
+img[src*="50"] {
+    filter: grayscale(1) brightness(1.2);
+}
+
+.main-wrapper { width: 100%; max-width: 750px; }
+.search-section form { display: flex; gap: 10px; margin-bottom: 25px; }
+input { flex: 1; padding: 15px 22px; border-radius: 20px; border: none; background: white; font-size: 16px; outline: none; color: #333; }
+button { padding: 15px 30px; border-radius: 20px; border: none; background: #0087cb; color: white; font-weight: 600; cursor: pointer; }
+
+.glass-container {
+    background: rgba(15, 25, 40, 0.85); 
+    backdrop-filter: blur(25px);
+    border-radius: 45px; padding: 40px; text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+}
+
+.location-box { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.highlighted-city { font-size: 36px; margin: 0; font-weight: 600; }
+.inline-flag { width: 40px; border-radius: 4px; }
+.date-subtitle { font-size: 15px; opacity: 0.7; margin-top: 5px; }
+
+.main-temp-wrap { display: flex; align-items: center; justify-content: center; gap: 15px; margin: 20px 0; }
+.main-temp { font-size: 100px; font-weight: 600; letter-spacing: -4px; margin: 0; }
+.hero-icon { width: 140px; filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.4)); }
+
+.info-block { margin-top: 30px; text-align: left; }
+.section-label { font-size: 18px; font-weight: 600; text-transform: uppercase; color: #a0d2ff; }
+.hourly-scroll { display: flex; overflow-x: auto; gap: 12px; padding-bottom: 15px; scrollbar-width: none; }
+.hour-card { min-width: 85px; text-align: center; background: rgba(255,255,255,0.08); padding: 15px 10px; border-radius: 25px; }
+
+.day-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.04); padding: 18px 25px; border-radius: 22px; margin-bottom: 10px;
+}
+.d-name { width: 65px; font-weight: 600; font-size: 17px; }
+.d-condition {
+    flex: 1; text-align: left; font-size: 14px; color: #a0d2ff;
+    padding-left: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rain-chance { width: 90px; color: #a0d2ff; font-size: 15px; }
+.row-icon-wrap { width: 50px; display: flex; justify-content: center; }
+.d-temps { width: 130px; display: flex; justify-content: flex-end; gap: 20px; font-size: 20px; font-weight: 600; }
+.t-high { color: #ffcc00; }
